@@ -12,13 +12,13 @@ public class StreamTest3 {
         test1(); // List<Map<String, Object>> 分組
         System.out.println();
 
-        test2(); // Array 分組
+        //test2(); // Array 分組
         System.out.println();
 
-        test3();// List分組 Collectors.summingInt
+        //test3();// List分組 Collectors.summingInt
         System.out.println();
 
-        test4();// 多層分組 | Map<key1, List<Bean Map<key2,>>>
+        //test4();// 多層分組 | Map<key1, List<Bean Map<key2,>>>
 
     }
 
@@ -30,6 +30,20 @@ public class StreamTest3 {
                 Map.of("type", "fixed", "code", "FX001", "name", "定存標的A", "currency", "TWD", "rate", "2"),
                 Map.of("type", "indexed", "code", "NASQ", "name", "那斯達克", "currency", "USD", "rate", "8")
         );
+
+        // 原始資料
+        tempList.forEach(item -> {
+           String type = (String) item.get("type");
+           String code = (String) item.get("code");
+           String name = (String) item.get("name");
+           String currency = String.valueOf(item.get("currency"));
+           String rate = String.valueOf(item.get("rate"));
+
+            System.out.printf("[%s] 代碼: %-6s | 名稱:%-8s | 幣別: %s | 利率: %s%%%n",
+                    type, code, name, currency, rate);
+        });
+
+        System.out.println();
 
         // 2.依照 type 分組
         Map<String, List<ProductLinkItemBean>> groupedItems = tempList.stream()

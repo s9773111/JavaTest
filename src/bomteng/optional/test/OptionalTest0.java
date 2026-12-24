@@ -65,6 +65,39 @@ public class OptionalTest0 {
         System.out.println(a.orElse("a空的！！"));
         System.out.println(b.orElse("b空的！！"));
         System.out.println(c.orElse("c空的！！"));
+
+        System.out.println();
+
+        System.out.println("打印4 get");
+        System.out.println(a.get());
+        System.out.println(b.get());
+        //System.out.println(c.get()); // 會出錯
+
+        System.out.println();
+
+        System.out.println("打印5 ifPresentOrElse");
+        Optional.ofNullable(a.get()).ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("a is empty")
+        );
+        Optional.ofNullable(b.get()).ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("b is empty")
+        );
+        // c 會噴錯: NoSuchElementException
+//        Optional.ofNullable(c.get()).ifPresentOrElse(
+//                System.out::println,
+//                () -> System.out.println("c is empty")
+//        );
+
+        System.out.println();
+
+        // 不使用get()
+        System.out.println("打印6 ifPresentOrElse");
+        a.ifPresentOrElse(System.out::println, () -> System.out.println("a is empty"));
+        b.ifPresentOrElse(System.out::println, () -> System.out.println("b is empty"));
+        c.ifPresentOrElse(System.out::println, () -> System.out.println("c is empty"));
+
     }
 
     public static void Test2(){

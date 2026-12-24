@@ -25,7 +25,7 @@ public class StreamTest2 {
 
         // 映射 map, flatMap
         // map
-        // flatMap
+        // flatMap 轉換 + 攤平（Flatten）
         example5();
 
         // reduce 縮減,把流縮減成一個值,能進階運算與操作
